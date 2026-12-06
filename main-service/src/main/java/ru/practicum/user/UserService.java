@@ -16,14 +16,6 @@ import java.util.Collection;
 public class UserService {
     private final UserRepository userRep;
 
-    @SuppressWarnings("unused") //пригодится позже
-    public UserDto getUserById(Long userId) {
-        User findedUser = userRep.findById(userId)
-                .orElseThrow(() -> new NotFoundException("Пользователь с id = " + userId + " не найден"));
-
-        return UserMapper.toResponse(findedUser);
-    }
-
     public Collection<UserDto> getUsersInfo(ArrayList<Long> ids, int from, int size) {
         if (ids != null && !ids.isEmpty()) {
             return userRep.findAll().stream()

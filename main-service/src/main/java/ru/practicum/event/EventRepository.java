@@ -1,0 +1,20 @@
+package ru.practicum.event;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import ru.practicum.event.model.Event;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+public interface EventRepository extends JpaRepository<Event, Long> {
+    List<Event> findAllByInitiatorId(Long userId);
+
+    Optional<Event> findByIdAndInitiatorId(Long eventId, Long initiatorId);
+
+    boolean existsByCategoryId(Long categoryId);
+
+    List<Event> findAllByIdIn(Collection<Long> eventsIds);
+}
+
+

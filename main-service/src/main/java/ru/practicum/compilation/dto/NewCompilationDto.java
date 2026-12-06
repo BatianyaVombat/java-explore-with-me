@@ -1,15 +1,16 @@
 package ru.practicum.compilation.dto;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 import java.util.List;
 
 @Builder
 @Getter
-@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class NewCompilationDto {
+    @NotBlank
     private String title;
     private List<Long> events;
     private boolean pinned;
