@@ -22,8 +22,8 @@ public class StatsController {
     }
 
     @GetMapping("/stats")
-    public Collection<ViewStatsDto> getStatisticByEndpoint(@RequestParam String start,
-                                                           @RequestParam String end,
+    public Collection<ViewStatsDto> getStatisticByEndpoint(@RequestParam("start") String start,
+                                                           @RequestParam("end") String end,
                                                            @RequestParam(required = false) List<String> uris,
                                                            @RequestParam(defaultValue = "false") boolean unique) {
         log.info("start={}, end={}", start, end);

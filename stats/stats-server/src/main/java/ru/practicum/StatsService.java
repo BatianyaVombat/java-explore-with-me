@@ -4,6 +4,8 @@ import jakarta.validation.ValidationException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -26,6 +28,13 @@ public class StatsService {
     public List<ViewStatsDto> getStats(String start, String end, List<String> uris, boolean unique) {
         if (start == null || start.isBlank() || end == null || end.isBlank()) {
             throw new ValidationException("Параметры start и end обязательны");
+        }
+
+        try {
+            start = URLDecoder.decode(start, StandardCharsets.UTF_8);
+            end = URLDecoder.decode(end, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            //игнорируем
         }
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");

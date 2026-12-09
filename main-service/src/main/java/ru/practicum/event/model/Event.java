@@ -63,16 +63,16 @@ public class Event {
     private Location location;
 
     @Column(name = "paid", nullable = false)
-    private boolean paid;
+    private Boolean paid;
 
     @Column(name = "participant_limit", nullable = false)
-    private int participantLimit;
+    private Integer participantLimit;
 
     @Column(name = "published_on")
     private LocalDateTime publishedOn;
 
     @Column(name = "request_moderation", nullable = false)
-    private boolean requestModeration;
+    private Boolean requestModeration;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "event_state", nullable = false, length = 20)

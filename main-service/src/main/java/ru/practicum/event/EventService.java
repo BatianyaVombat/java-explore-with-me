@@ -2,6 +2,7 @@ package ru.practicum.event;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.practicum.EndpointHitDto;
 import ru.practicum.ViewStatsDto;
 import ru.practicum.category.Category;
 import ru.practicum.category.CategoryRepository;
@@ -60,7 +61,7 @@ public class EventService {
                 .orElseThrow(() -> new NotFoundException("Категория с id = " + request.getCategory() + " не найдена"));
 
         if (request.getEventDate().isBefore(LocalDateTime.now().plusHours(2))) {
-            throw new DataConsistencyException("Дата события должна быть не раньше чем через 2 часа");
+            throw new BadRequestException("Дата события должна быть не раньше чем через 2 часа");
         }
 
         Event newEvent = EventMapper.toEntity(request, category, user);
@@ -106,7 +107,7 @@ public class EventService {
         }
 
         if (request.getEventDate() != null && request.getEventDate().isBefore(LocalDateTime.now().plusHours(2))) {
-            throw new DataConsistencyException("Дата события должна быть не раньше чем через 2 часа");
+            throw new BadRequestException("Дата события должна быть не раньше чем через 2 часа");
         }
 
         Event updatedEvent = EventMapper.updateEventByUser(event, request, category);
@@ -114,15 +115,22 @@ public class EventService {
         return EventMapper.toFullDto(eventRep.save(updatedEvent));
     }
 
-    public EventFullDto getEventById(Long id) {
+    public EventFullDto getEventById(Long id, String ip) {
         Event event = eventRep.findById(id)
                 .orElseThrow(() -> new NotFoundException("Мероприятие с id = " + id + " не найдено"));
 
         if (!event.getState().equals(PUBLISHED)) {
-            throw new BadRequestException("Событие должно быть опубликовано");
+            throw new NotFoundException("Событие должно быть опубликовано");
         }
 
-        //учёт статистики
+        statsClient.hit(EndpointHitDto.builder()
+                .app("ewm-main-service")
+                .uri("/events")
+                .ip(ip)
+                .timestamp(LocalDateTime.now())
+                .build());
+
+        //обогащаем вывод статистикой по мероприятию
         LocalDateTime start = LocalDateTime.of(1970, 1, 1, 0, 0);
         LocalDateTime end = LocalDateTime.now();
 
@@ -138,6 +146,14 @@ public class EventService {
     public Collection<EventShortDto> getEventsWithFilter(String text, ArrayList<Long> categories, Boolean paid,
                                                          String rangeStart, String rangeEnd, Boolean onlyAvailable,
                                                          String sort, int from, int size) {
+
+        if (rangeStart != null && rangeEnd != null) {
+            LocalDateTime start = LocalDateTime.parse(rangeStart, formatter);
+            LocalDateTime end = LocalDateTime.parse(rangeEnd, formatter);
+            if (start.isAfter(end)) {
+                throw new BadRequestException("Дата начала не может быть позже даты окончания");
+            }
+        }
 
         List<Event> events = eventRep.findAll()
                 .stream()
@@ -160,7 +176,7 @@ public class EventService {
 
         if (paid != null) {
             events = events.stream()
-                    .filter(event -> event.isPaid() == paid)
+                    .filter(event -> event.getPaid() == paid)
                     .toList();
         }
 

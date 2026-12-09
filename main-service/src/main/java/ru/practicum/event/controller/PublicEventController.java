@@ -1,5 +1,6 @@
 package ru.practicum.event.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.RequiredArgsConstructor;
@@ -22,10 +23,10 @@ public class PublicEventController {
     @GetMapping
     public Collection<EventShortDto> getEventsWithFilter(@RequestParam(required = false) String text,
                                                          @RequestParam(required = false) ArrayList<Long> categories,
-                                                         @RequestParam(required = false) boolean paid,
+                                                         @RequestParam(required = false) Boolean paid,
                                                          @RequestParam(required = false) String rangeStart,
                                                          @RequestParam(required = false) String rangeEnd,
-                                                         @RequestParam(defaultValue = "false") boolean onlyAvailable,
+                                                         @RequestParam(defaultValue = "false") Boolean onlyAvailable,
                                                          @RequestParam(required = false) String sort,
                                                          @PositiveOrZero @RequestParam(defaultValue = "0") int from,
                                                          @Positive @RequestParam(defaultValue = "10") int size) {
@@ -33,7 +34,8 @@ public class PublicEventController {
     }
 
     @GetMapping("/{id}")
-    public EventFullDto getEventById(@PathVariable Long id) {
-        return eventService.getEventById(id);
+    public EventFullDto getEventById(@PathVariable Long id, HttpServletRequest request) {
+        String ip = request.getRemoteAddr();
+        return eventService.getEventById(id, ip);
     }
 }

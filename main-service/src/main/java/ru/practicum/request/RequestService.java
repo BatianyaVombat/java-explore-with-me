@@ -65,7 +65,7 @@ public class RequestService {
                 .requester(userId)
                 .build();
 
-        if (!event.isRequestModeration() || event.getParticipantLimit() == 0) {
+        if (!event.getRequestModeration() || event.getParticipantLimit() == 0) {
             newRequest.setStatus(CONFIRMED);
         } else {
             newRequest.setStatus(RequestStatus.PENDING);

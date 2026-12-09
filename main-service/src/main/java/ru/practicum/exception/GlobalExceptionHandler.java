@@ -21,6 +21,7 @@ public class GlobalExceptionHandler {
     public static final String INTERNAL_SERVER_ERROR_500 = "Внутренняя ошибка сервера";
 
     @ExceptionHandler(BadRequestException.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleBadRequest(BadRequestException e) {
         ApiError error = ApiError.builder()
                 .errors(List.of())
@@ -34,6 +35,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(NotFoundException.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleNotFound(NotFoundException e) {
         ApiError error = ApiError.builder()
                 .errors(List.of())
@@ -47,6 +49,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataConsistencyException.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleDataConsistency(DataConsistencyException e) {
         ApiError error = ApiError.builder()
                 .errors(List.of())
@@ -60,6 +63,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleInternalServerError(Exception e) {
         ApiError error = ApiError.builder()
                 .errors(List.of())
@@ -73,6 +77,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleMethodArgumentNotValid(MethodArgumentNotValidException e) {
         List<String> errors = e.getBindingResult().getFieldErrors().stream()
                 .map(fe -> "Field: " + fe.getField() + ". Error: " + fe.getDefaultMessage()
@@ -91,6 +96,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleConstraintViolation(ConstraintViolationException e) {
         List<String> errors = e.getConstraintViolations().stream()
                 .map(v -> v.getPropertyPath() + ": " + v.getMessage())
@@ -108,6 +114,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
+    @SuppressWarnings("unused")
     public ResponseEntity<ApiError> handleMissingParam(MissingServletRequestParameterException e) {
         ApiError error = ApiError.builder()
                 .errors(List.of())
