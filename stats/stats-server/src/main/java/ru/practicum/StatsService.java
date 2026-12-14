@@ -3,6 +3,8 @@ package ru.practicum;
 import jakarta.validation.ValidationException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.practicum.dto.EndpointHit;
+import ru.practicum.dto.EndpointHitMapper;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -46,6 +48,10 @@ public class StatsService {
             formatedEnd = LocalDateTime.parse(end, formatter);
         } catch (DateTimeParseException e) {
             throw new ValidationException("Неверный формат даты. Ожидается yyyy-MM-dd HH:mm:ss");
+        }
+
+        if (formatedStart.isAfter(formatedEnd)) {
+            throw new ValidationException("Дата начала не может быть позже даты окончания");
         }
 
         List<EndpointHit> hits = endpointHitRep.findAllByTimestampBetween(formatedStart, formatedEnd);

@@ -1,6 +1,7 @@
-package ru.practicum;
+package ru.practicum.dto;
 
 import lombok.experimental.UtilityClass;
+import ru.practicum.EndpointHitDto;
 
 import java.time.LocalDateTime;
 

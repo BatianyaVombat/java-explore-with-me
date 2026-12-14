@@ -29,8 +29,11 @@ public class PublicEventController {
                                                          @RequestParam(defaultValue = "false") Boolean onlyAvailable,
                                                          @RequestParam(required = false) String sort,
                                                          @PositiveOrZero @RequestParam(defaultValue = "0") int from,
-                                                         @Positive @RequestParam(defaultValue = "10") int size) {
-        return eventService.getEventsWithFilter(text, categories, paid, rangeStart, rangeEnd, onlyAvailable, sort, from, size);
+                                                         @Positive @RequestParam(defaultValue = "10") int size,
+                                                         HttpServletRequest request) {
+        String ip = request.getRemoteAddr();
+        return eventService.getEventsWithFilter(text, categories, paid, rangeStart, rangeEnd, onlyAvailable,
+                sort, from, size, ip);
     }
 
     @GetMapping("/{id}")

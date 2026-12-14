@@ -60,7 +60,7 @@ public class EventService {
         Category category = categoryRep.findById(request.getCategory())
                 .orElseThrow(() -> new NotFoundException("Категория с id = " + request.getCategory() + " не найдена"));
 
-        if (request.getEventDate().isBefore(LocalDateTime.now().plusHours(2))) {
+        if (request.getEventDate() != null && request.getEventDate().isBefore(LocalDateTime.now().plusHours(2))) {
             throw new BadRequestException("Дата события должна быть не раньше чем через 2 часа");
         }
 
@@ -125,14 +125,14 @@ public class EventService {
 
         statsClient.hit(EndpointHitDto.builder()
                 .app("ewm-main-service")
-                .uri("/events")
+                .uri("/events/" + id)
                 .ip(ip)
                 .timestamp(LocalDateTime.now())
                 .build());
 
         //обогащаем вывод статистикой по мероприятию
         LocalDateTime start = LocalDateTime.of(1970, 1, 1, 0, 0);
-        LocalDateTime end = LocalDateTime.now();
+        LocalDateTime end = LocalDateTime.now().plusSeconds(1);
 
         List<ViewStatsDto> stats = statsClient.getStats(start, end, List.of("/events/" + id), true);
         long views = stats.isEmpty() ? 0 : stats.getFirst().getHits();
@@ -145,7 +145,7 @@ public class EventService {
 
     public Collection<EventShortDto> getEventsWithFilter(String text, ArrayList<Long> categories, Boolean paid,
                                                          String rangeStart, String rangeEnd, Boolean onlyAvailable,
-                                                         String sort, int from, int size) {
+                                                         String sort, int from, int size, String ip) {
 
         if (rangeStart != null && rangeEnd != null) {
             LocalDateTime start = LocalDateTime.parse(rangeStart, formatter);
@@ -232,7 +232,14 @@ public class EventService {
             sorted.sort(Comparator.comparing(Event::getEventDate));
         }
 
-        return events.stream()
+        statsClient.hit(EndpointHitDto.builder()
+                .app("ewm-main-service")
+                .uri("/events")
+                .ip(ip)
+                .timestamp(LocalDateTime.now())
+                .build());
+
+        return sorted.stream()
                 .skip(from)
                 .limit(size)
                 .map(EventMapper::toShortDto)

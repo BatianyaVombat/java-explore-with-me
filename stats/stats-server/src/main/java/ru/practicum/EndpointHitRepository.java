@@ -1,6 +1,7 @@
 package ru.practicum;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import ru.practicum.dto.EndpointHit;
 
 import java.time.LocalDateTime;
 import java.util.List;
