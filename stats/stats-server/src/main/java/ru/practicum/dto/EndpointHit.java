@@ -1,4 +1,4 @@
-package ru.practicum;
+package ru.practicum.dto;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

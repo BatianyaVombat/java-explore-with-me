@@ -1,3 +1,5 @@
+package ru.practicum.client;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
@@ -55,7 +57,7 @@ public class StatsClient {
             builder.queryParam("uris", uris);
         }
 
-        String url = builder.encode().toUriString();
+        String url = builder.build().toUriString();
 
         try {
             ResponseEntity<List<ViewStatsDto>> response = restTemplate.exchange(url, HttpMethod.GET, null,
