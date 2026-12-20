@@ -12,15 +12,15 @@ package ru.practicum.event.model;
  */
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import ru.practicum.category.Category;
+import ru.practicum.comment.model.Comment;
 import ru.practicum.event.model.enums.EventState;
 import ru.practicum.user.User;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import static jakarta.persistence.FetchType.LAZY;
 import static jakarta.persistence.GenerationType.IDENTITY;
@@ -77,6 +77,12 @@ public class Event {
     @Enumerated(EnumType.STRING)
     @Column(name = "event_state", nullable = false, length = 20)
     private EventState state;
+
+    @OneToMany(mappedBy = "event", fetch = LAZY)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @Builder.Default
+    private List<Comment> comments = new ArrayList<>();
 
     @Column(name = "title", nullable = false, length = 120)
     private String title;
