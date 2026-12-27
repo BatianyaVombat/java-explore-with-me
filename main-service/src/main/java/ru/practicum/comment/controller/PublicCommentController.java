@@ -7,7 +7,7 @@ import ru.practicum.comment.CommentService;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/user/comments")
-public class CommentPublicController {
+@RequestMapping("/events/{eventId}/comments")
+public class PublicCommentController {
     private final CommentService commentService;
 }

@@ -13,4 +13,6 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     List<Comment> findAllByCommentatorId(Long commentatorId);
 
     List<Comment> findAllByEventId(Long eventId);
+
+    List<Comment> findAllByModerateStatusIn(Collection<ModerateStatus> statuses);
 }
