@@ -1,10 +1,7 @@
 package ru.practicum.comment.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import ru.practicum.event.model.Event;
 import ru.practicum.user.User;
 
@@ -24,20 +21,25 @@ public class Comment {
     @GeneratedValue(strategy = IDENTITY)
     private Long id;
 
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @ManyToOne(fetch = LAZY)
     @JoinColumn(name = "commentator_id", nullable = false)
     private User commentator;
 
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @ManyToOne(fetch = LAZY)
     @JoinColumn(name = "event_id", nullable = false)
     private Event event;
 
-    @Column(name = "description")
+    @Column(name = "description", nullable = false, length = 7000)
     private String description;
 
-    @Column(name = "created_on")
-    private LocalDateTime created;
+    @Column(name = "published_on")
+    private LocalDateTime publishedOn;
 
-    @Column(name = "moderate_status")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "moderate_status", nullable = false, length = 20)
     private ModerateStatus status;
 }
